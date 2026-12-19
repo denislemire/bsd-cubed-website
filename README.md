@@ -4,7 +4,7 @@
 files in this repository. The Worker in `src/worker.mjs` serves the
 release manifests from R2. The default `/api/releases` and `?major=15`
 read `releases.json`. The query `?major=16` reads `releases-16.json`.
-Run `node website/test-releases.mjs` from the project root to test routing.
+Run `node test-releases.mjs` from the project root to test routing.
 
 ## Deploy the site
 
@@ -19,10 +19,10 @@ of a prebuilt artifact also work on the FreeBSD host.
    `npm run build` and `npx cf deploy --prebuilt --dry-run` on the
    supported build machine. Deploy with `npx cf deploy --prebuilt`.
    The Worker configuration attaches the apex domain.
-3. To deploy site changes from GitHub, connect `denislemire/bsd-cubed`
+3. To deploy site changes from GitHub, connect `denislemire/bsd-cubed-website`
    in Workers Builds for the `bsd3-sh` Worker. Set the root directory
-   to `website`, production branch to `main`, watch path to
-   `website/**`, build command to `npm run build`, and deploy command
+   to `/`, production branch to `main`, watch path to
+   `**`, build command to `npm run build`, and deploy command
    to `npx cf deploy --prebuilt`. Set the build Node version to 24.22.3
    if the runner doesn't pick up `.node-version`.
 
@@ -40,7 +40,7 @@ checkout and staging directories for the signing step. Reuse this signing
 identity across snapshots so installed clients can keep trusting it.
 
 ```sh
-python3.12 website/repository.py prepare /path/to/dist/gnome51 /path/to/staged-release \
+python3.12 repository.py prepare /path/to/dist/gnome51 /path/to/staged-release \
   --abi FreeBSD:15:amd64 --snapshot FULL_GIT_REVISION-CI_BUILD_NUMBER --signing-key /secure/path/repository.pem
 ```
 
@@ -58,7 +58,7 @@ manager. Use a dedicated profile so the upload cannot pick up unrelated
 AWS credentials.
 
 ```sh
-AWS_PROFILE=bsd3-r2 python3.12 website/repository.py publish /path/to/staged-release \
+AWS_PROFILE=bsd3-r2 python3.12 repository.py publish /path/to/staged-release \
   --account CLOUDFLARE_ACCOUNT_ID
 ```
 
@@ -70,7 +70,7 @@ number for changed bytes.
 
 ## Package catalog
 
-Edit `website/packages.json` and the dated release notes together. The table uses the newest
+Edit `docs/packages.json` in [bsd-cubed](https://github.com/denislemire/bsd-cubed) and the dated release notes together. The table uses the newest
 non-pending version, or the newest pending entry for a new port. A pending
 successor appears first on the individual changelog. Give it a `section`
 matching its release note anchor. Give each new
@@ -86,8 +86,9 @@ with any applicable flavor (for example `FLAVOR=60` for WebKitGTK). Check
 the package name before removing its prefix. Record null only for an absent
 origin. Record the tree revision and comparison date.
 
-From the repository root, run `python3.12 tools/catalog.py` and
-`python3.12 tools/catalog.py --check`. To compare the complete set with a
+Clone the two repositories side by side. From the bsd-cubed root, run
+`python3.12 tools/catalog.py --website ../bsd-cubed-website` and repeat
+with `--check`. To compare the complete set with a
 build checkout add `--plan path/to/packaging/freebsd/gnome51/laptop.ports`
 for each ABI. Optional ports are tracked outside that manifest. Check in
 the generated HTML and Markdown so the catalog also works without JavaScript.
