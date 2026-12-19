@@ -23,11 +23,14 @@
   </header>
   <div class="prose changes">
     <section id="arm64">
-      <p class="eyebrow"><time datetime="2026-12-19">19 December 2026</time> · FreeBSD 15.2-RELEASE and 16-CURRENT · aarch64 · Pending</p>
+      <p class="eyebrow"><time datetime="2026-12-19">19 December 2026</time> · FreeBSD 15.2-RELEASE and 16-CURRENT · aarch64 · Published</p>
       <h2>GNOME 51.2 for 64-bit ARM</h2>
-      <p>The ARM builds target the same 121 package versions as amd64. Airwave, WireGuard and gmarkdown remain separate from the desktop metapackage.</p>
-      <p>Native builds are underway on AWS Graviton using the <a href="https://github.com/denislemire/bsd-cubed/tree/e50d3275dee223ba0dd9a845658ed8e23647d71e">December maintenance recipes</a> with ARM build fixes. Wait for a signed repository matching your <code>pkg config ABI</code> before installing. Desktop login and hardware support still need testing.</p>
-      <details><summary>All 121 target versions</summary>
+      <p>The ARM builds provide the same 121 package versions as amd64. Airwave, WireGuard and gmarkdown remain separate from the desktop metapackage.</p>
+      <p>Built on AWS Graviton using the <a href="https://github.com/denislemire/bsd-cubed/tree/e50d3275dee223ba0dd9a845658ed8e23647d71e">December maintenance recipes</a> with <a href="https://pkg.bsd3.sh/FreeBSD:15:aarch64/gnome51/snapshots/71c76221783cb7066c6ec426838166f380e85083-2026121915/sources/arm-build.patch">FreeBSD 15 patches</a> and <a href="https://pkg.bsd3.sh/FreeBSD:16:aarch64/gnome51/snapshots/71c76221783cb7066c6ec426838166f380e85083-2026121916/sources/arm-build.patch">FreeBSD 16 patches</a>. Both signed catalogues and all 242 package downloads were verified. Use the <a href="/releases/">signed setup instructions</a> for your exact ABI in a trial boot environment. Review <code>pkg install -n bsd3-gnome51-desktop gdm</code> before installing. Desktop login and hardware support still need testing.</p>
+      <p>I use the amd64 packages as my daily driver. I’ve tested the ARM builds on AWS Graviton VMs and would love to hear how they work on real hardware. <a href="https://github.com/denislemire/bsd-cubed/issues/new">Share your ARM model, FreeBSD version and results</a>.</p>
+      <p><a href="https://pkg.bsd3.sh/FreeBSD:15:aarch64/gnome51/snapshots/71c76221783cb7066c6ec426838166f380e85083-2026121915/BSD3.conf">FreeBSD 15 ARM configuration</a> · <a href="https://pkg.bsd3.sh/FreeBSD:15:aarch64/gnome51/snapshots/71c76221783cb7066c6ec426838166f380e85083-2026121915/SHA256SUMS">Checksums</a> · <a href="https://pkg.bsd3.sh/FreeBSD:15:aarch64/gnome51/snapshots/71c76221783cb7066c6ec426838166f380e85083-2026121915/sources.json">Sources</a> · <a href="https://pkg.bsd3.sh/FreeBSD:15:aarch64/gnome51/snapshots/71c76221783cb7066c6ec426838166f380e85083-2026121915/provenance.txt">Build notes</a></p>
+      <p><a href="https://pkg.bsd3.sh/FreeBSD:16:aarch64/gnome51/snapshots/71c76221783cb7066c6ec426838166f380e85083-2026121916/BSD3.conf">FreeBSD 16 ARM configuration</a> · <a href="https://pkg.bsd3.sh/FreeBSD:16:aarch64/gnome51/snapshots/71c76221783cb7066c6ec426838166f380e85083-2026121916/SHA256SUMS">Checksums</a> · <a href="https://pkg.bsd3.sh/FreeBSD:16:aarch64/gnome51/snapshots/71c76221783cb7066c6ec426838166f380e85083-2026121916/sources.json">Sources</a> · <a href="https://pkg.bsd3.sh/FreeBSD:16:aarch64/gnome51/snapshots/71c76221783cb7066c6ec426838166f380e85083-2026121916/provenance.txt">Build notes</a></p>
+      <details><summary>All 121 package versions</summary>
       <p><code>accountsservice-26.27.3_1</code>,
       <code>adwaita-icon-theme-51.0</code>,
       <code>apostrophe-3.5</code>,

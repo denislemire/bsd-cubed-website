@@ -24,9 +24,9 @@
     <article class="prose">
       <section id="compatibility"><h2>Compatibility</h2>
         <dl class="specs">
-          <div><dt>Signed desktop preview</dt><dd>FreeBSD 15.2-RELEASE and 16-CURRENT, amd64</dd></div>
+          <div><dt>Signed desktop preview</dt><dd>FreeBSD 15.2-RELEASE and 16-CURRENT, amd64 and aarch64</dd></div>
           <div><dt>Desktop</dt><dd>GNOME Shell, Mutter and GDM 51.2</dd></div>
-          <div><dt>Architecture</dt><dd>Use the snapshot matching the major version reported by <code>pkg config ABI</code></dd></div>
+          <div><dt>Architecture</dt><dd>Use the snapshot matching the full ABI reported by <code>pkg config ABI</code></dd></div>
           <div><dt>Still open</dt><dd>Suspend and resume with a locked session, cameras and remote GDM login</dd></div>
         </dl>
         <p>The package ABI identifies the platform family. Use the tighter base compatibility notes on the <a href="/releases/">release page</a> when choosing a snapshot.</p>
@@ -43,7 +43,7 @@
         <p>GNOME Shell in GDM test mode with optional branding. The signed preview uses the standard greeter.</p>
       </section>
       <section id="prepare"><h2>Prepare FreeBSD</h2>
-        <p>Start from a working FreeBSD 15.2-RELEASE or 16-CURRENT amd64 console login. Verify your base and graphics support before changing the desktop. Run system configuration commands as root.</p>
+        <p>Start from a working FreeBSD 15.2-RELEASE or 16-CURRENT console login on amd64 or aarch64. Verify your base and graphics support before changing the desktop. Run system configuration commands as root.</p>
         <pre><code>freebsd-version -kru
 uname -m
 uname -K</code></pre>
@@ -95,7 +95,7 @@ reboot</code></pre>
 gnome-shell --version</code></pre>
       </section>
       <section id="airwave"><h2>Wi-Fi with Airwave</h2>
-        <p><a href="/packages/freebsd-airwave/">freebsd-airwave</a> and <a href="/packages/bsd3-wireguard/">bsd3-wireguard</a> are available separately in both signed snapshots. After setting up the repository, run <code>pkg install freebsd-airwave</code> or <code>pkg install bsd3-wireguard</code> as root.</p>
+        <p><a href="/packages/freebsd-airwave/">freebsd-airwave</a> and <a href="/packages/bsd3-wireguard/">bsd3-wireguard</a> are available separately in all four signed snapshots. After setting up the repository, run <code>pkg install freebsd-airwave</code> or <code>pkg install bsd3-wireguard</code> as root.</p>
         <p>Airwave uses the existing <code>wpa_supplicant</code> through an unprivileged service. The daemon checks D-Bus requests with PolicyKit. FreeBSD still handles addressing and DNS. Keep a console available and back up the supplicant configuration before changing it.</p>
         <p>As root, review any existing airwave account, then configure the service. Substitute the actual wireless interface.</p>
         <pre><code>/usr/local/libexec/airwave-setup-account
