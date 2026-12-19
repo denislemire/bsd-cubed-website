@@ -3,8 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "cf build",
-    "deploy": "cf deploy"
+    "images": "node fetch-images.mjs",
+    "build": "npm run images && cf build",
+    "deploy": "npm run images && cf deploy"
   },
   "devDependencies": {
     "cf": "1.0.0-rc.7",

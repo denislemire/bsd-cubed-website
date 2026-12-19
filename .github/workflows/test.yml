@@ -1,4 +1,4 @@
-name: Test release routing
+name: Test and build bsd3.sh
 on: [push, pull_request]
 permissions:
   contents: read
@@ -11,3 +11,5 @@ jobs:
         with:
           node-version-file: .node-version
       - run: node test-releases.mjs
+      - run: npm ci
+      - run: npm run build

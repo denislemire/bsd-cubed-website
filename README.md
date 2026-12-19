@@ -6,6 +6,19 @@ release manifests from R2. The default `/api/releases` and `?major=15`
 read `releases.json`. The query `?major=16` reads `releases-16.json`.
 Run `node test-releases.mjs` from the project root to test routing.
 
+## Screenshots
+
+Run `npm run images` before previewing the static files. Builds and
+deployments do this automatically. The script verifies each image against
+`images.json` and reuses matching local files. A clean build needs HTTPS
+access to `pkg.bsd3.sh` and no credentials.
+
+To add a screenshot, compute its SHA-256 digest and upload the PNG to
+the `bsd3-packages` R2 bucket at `website/assets/<digest>.png` with
+content type `image/png`. Keep existing objects for older revisions.
+Add the filename and digest to `images.json`, run `npm run images` and
+commit the manifest. The site serves the file at `/assets/<filename>`.
+
 ## Deploy the site
 
 Use Node.js 24.22.3 and the lockfile. The Cloudflare Worker build needs a
