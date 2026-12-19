@@ -17,8 +17,10 @@ BASES = {
     'FreeBSD:15:amd64': r'15[.]\d+-(?:STABLE|RELEASE(?:-p\d+)?)',
     'FreeBSD:16:amd64': r'16[.]\d+-CURRENT',
 }
+BASES.update({abi.replace('amd64', 'aarch64'): pattern for abi, pattern in BASES.items()})
 ORIGIN = 'https://pkg.bsd3.sh'
 BUCKET = 'bsd3-packages'
+TRUSTED_KEY = 'cdddad39b11ec420acc7fec6d6d6056b84a2e9266005116abfea81a1957104b6'
 SNAPSHOT = re.compile(r'[0-9a-f]{40}-[1-9][0-9]*')
 SHA256 = re.compile(r'[0-9a-f]{64}')
 REQUIRED_PACKAGES = {'bsd3-gnome51-desktop', 'bsd-cubed', 'gdm', 'gnome-shell', 'mutter'}
@@ -61,7 +63,10 @@ def package_checksums(report):
 def manifest_key(abi):
     if abi not in BASES:
         raise ValueError('Unsupported package ABI')
-    return 'releases.json' if abi == 'FreeBSD:15:amd64' else 'releases-16.json'
+    _, major, arch = abi.split(':')
+    if arch == 'aarch64':
+        return f'releases-{major}-{arch}.json'
+    return 'releases.json' if major == '15' else 'releases-16.json'
 
 
 def snapshot_url(snapshot, abi):
@@ -104,10 +109,11 @@ def verify_catalog(url, snapshot_dir, abi):
         if not REQUIRED_PACKAGES <= names:
             raise ValueError('The signed catalog is missing part of the GNOME 51 desktop')
         fetched = client / 'fetch'
-        run(*pkg, 'fetch', '-Uy', '-r', 'BSD3', '-o', str(fetched), 'bsd3-gnome51-desktop')
-        package, = fetched.rglob('bsd3-gnome51-desktop-*.pkg')
-        if digest(package) != digest(snapshot_dir / 'All' / package.name):
-            raise ValueError('The fetched metapackage does not match the staged package')
+        run(*pkg, 'fetch', '-aUy', '-r', 'BSD3', '-o', str(fetched))
+        expected = package_checksums(snapshot_dir / 'SHA256SUMS')
+        actual = {path.name: digest(path) for path in (fetched / 'All').glob('*.pkg')}
+        if actual != expected or len(names) != len(expected):
+            raise ValueError('The signed catalog differs from the staged package set')
 
 
 def prepare(args):
@@ -127,7 +133,7 @@ def prepare(args):
         raise ValueError('The source revision does not match the recorded source provenance')
     abi = args.abi
     if provenance[0].startswith('FreeBSD ') and len(provenance[0].split()) >= 3:
-        provenance[0] = provenance[0].split()[2]
+        provenance[0] = provenance[0].split()[1]
     if not re.fullmatch(BASES[abi], provenance[0]):
         raise ValueError(f'Build base does not match {abi}')
 
@@ -150,7 +156,7 @@ def prepare(args):
             if digest(target) != expected[path.name]:
                 raise ValueError(f'Input checksum mismatch: {path.name}')
             name, version, package_abi = run('pkg', 'query', '-F', str(target), '%n %v %q', capture_output=True).split()
-            if package_abi not in {abi, abi.removesuffix('amd64') + '*'} or name in names:
+            if package_abi not in {abi, abi.rsplit(':', 1)[0] + ':*'} or name in names:
                 raise ValueError(f'Unexpected ABI or duplicate package: {path.name}')
             if name in {'bsd3-gnome51-desktop', 'gdm', 'gnome-shell', 'mutter'} and not version.startswith('51.'):
                 raise ValueError(f'Expected GNOME 51 package: {path.name}')
@@ -212,17 +218,14 @@ def put(account, path, key, cache, condition, sha, *, content_type='application/
               '--metadata', f'sha256={sha}', *condition)
 
 
-def publish(args):
-    if not re.fullmatch(r'[0-9a-f]{32}', args.account):
-        raise ValueError('Expected a Cloudflare account ID')
-    manifest = args.output / 'releases.json'
+def validate_stage(output):
+    manifest = output / 'releases.json'
     release = json.loads(manifest.read_text())['release']
     identifier = release['snapshot']
     abi = release['abi']
-    index = manifest_key(abi)
-    if not SNAPSHOT.fullmatch(identifier):
+    if abi not in BASES or not SNAPSHOT.fullmatch(identifier):
         raise ValueError('Invalid release manifest')
-    snapshot = args.output / identifier
+    snapshot = output / identifier
     paths = {path.relative_to(snapshot).as_posix(): path for path in regular_files(snapshot)}
     expected = package_checksums(snapshot / 'SHA256SUMS')
     if not all((snapshot / name).is_file() for name in RELEASE_FILES):
@@ -246,15 +249,51 @@ def publish(args):
             raise ValueError(f'The staged object does not match its checksum: {relative}')
     verify_catalog(snapshot.resolve().as_uri(), snapshot, abi)
 
-    previous = head(args.account, index)
+    inventory = set()
+    for package in (snapshot / 'All').glob('*.pkg'):
+        row = run('pkg', 'query', '-F', str(package), '%n|%v|%o|%q', capture_output=True).strip()
+        name, version, origin, target = row.split('|')
+        if target not in {abi, abi.rsplit(':', 1)[0] + ':*'}:
+            raise ValueError(f'Unexpected ABI for {package.name}')
+        inventory.add((name, version, origin))
+    return release, inventory, paths, checksums
+
+
+def plans_directory():
+    source = os.environ.get('BSD3_SOURCE') or Path(__file__).resolve().parent.parent / 'bsd-cubed'
+    return Path(source) / 'packaging/freebsd/gnome51'
+
+
+def check_matrix(stages):
+    if len(stages) != len(BASES) or {r['abi'] for r, *_ in stages} != set(BASES):
+        raise ValueError('Expected one signed snapshot for each of the four FreeBSD ABIs')
+    if len({r['snapshot'].split('-')[0] for r, *_ in stages}) != 1:
+        raise ValueError('Snapshot source revisions differ')
+    if {r['keySha256'] for r, *_ in stages} != {TRUSTED_KEY}:
+        raise ValueError('Unexpected snapshot signing key')
+    plans = plans_directory()
+    expected = {tuple(line.split('|')[:3]) for plan in ('laptop.ports', 'standalone.ports')
+                for line in (plans / plan).read_text().splitlines()}
+    for release, inventory, *_ in stages:
+        if inventory != expected:
+            raise ValueError(f"Package mismatch for {release['abi']}: {sorted(inventory ^ expected)}")
+
+
+def upload(account, output, stage):
+    release, _, paths, checksums = stage
+    identifier = release['snapshot']
+    abi = release['abi']
+    snapshot = output / identifier
+    index = manifest_key(abi)
+    previous = head(account, index)
     for relative, path in paths.items():
         key = f'{abi}/gnome51/snapshots/{identifier}/{relative}'
         sha = checksums.get(relative) or digest(path)
         content_type = 'application/json' if path.suffix == '.json' else 'application/octet-stream'
-        result = put(args.account, path, key, 'public, max-age=31536000, immutable',
+        result = put(account, path, key, 'public, max-age=31536000, immutable',
                      ('--if-none-match', '*'), sha, content_type=content_type)
         if result.returncode:
-            existing = head(args.account, key)
+            existing = head(account, key)
             if not existing or existing['ContentLength'] != path.stat().st_size or existing.get('Metadata', {}).get('sha256') != sha:
                 raise ValueError(f'Could not upload immutable object {key}: {result.stderr.strip()}')
 
@@ -267,11 +306,22 @@ def publish(args):
     verify_catalog(url, snapshot, abi)
 
     condition = ('--if-match', previous['ETag']) if previous else ('--if-none-match', '*')
-    result = put(args.account, manifest, index, 'no-store', condition, digest(manifest),
-                 content_type='application/json')
-    if result.returncode:
-        raise ValueError(f'Could not promote release manifest: {result.stderr.strip()}')
-    print(f'Published {url}')
+    return output / 'releases.json', index, condition, url
+
+
+def publish(args):
+    if not re.fullmatch(r'[0-9a-f]{32}', args.account):
+        raise ValueError('Expected a Cloudflare account ID')
+    stages = [validate_stage(output) for output in args.output]
+    check_matrix(stages)
+    promotions = [upload(args.account, output, stage)
+                  for output, stage in zip(args.output, stages, strict=True)]
+    for manifest, index, condition, url in promotions:
+        result = put(args.account, manifest, index, 'no-store', condition, digest(manifest),
+                     content_type='application/json')
+        if result.returncode:
+            raise ValueError(f'Could not promote {index}: {result.stderr.strip()}')
+        print(f'Published {url}')
 
 
 def main():
@@ -287,7 +337,7 @@ def main():
     stage.set_defaults(action=prepare)
 
     deploy = commands.add_parser('publish')
-    deploy.add_argument('output', type=Path, help='previously prepared release directory')
+    deploy.add_argument('output', nargs=4, type=Path, help='one prepared directory per ABI')
     deploy.add_argument('--account', required=True, help='Cloudflare account ID')
     deploy.set_defaults(action=publish)
     args = parser.parse_args()

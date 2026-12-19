@@ -6,16 +6,22 @@ function addElement(parent, tag, content, className) {
   return element;
 }
 
-function renderRelease(release, major, state, details) {
+function renderRelease(release, major, arch, state, details) {
   if (!/^[a-f\d]{40}-[1-9]\d*$/.test(release.snapshot) ||
       !/^[a-f\d]{64}$/.test(release.keySha256) ||
-      release.abi !== `FreeBSD:${major}:amd64` ||
+      release.abi !== `FreeBSD:${major}:${arch}` ||
       typeof release.base !== 'string') {
     throw new Error('Unrecognized release manifest');
   }
   const baseURL = `https://pkg.bsd3.sh/${release.abi}/gnome51/snapshots/${release.snapshot}`;
   state.textContent = release.kind === 'laptop-preview' ? 'Signed laptop preview' : 'Signed snapshot';
   details.replaceChildren();
+
+  if (arch === 'aarch64') {
+    const note = addElement(details, 'p', 'I use the amd64 packages every day. These ARM builds still need testing on real hardware. If you try them, I’d love to hear what worked and what didn’t. ');
+    const feedback = addElement(note, 'a', 'Share your ARM model, FreeBSD version and results on GitHub.');
+    feedback.href = 'https://github.com/denislemire/bsd-cubed/issues/new';
+  }
 
   const specs = addElement(details, 'dl', '', 'release-specs');
   for (const [label, value] of [
@@ -60,18 +66,19 @@ function renderRelease(release, major, state, details) {
   }
 }
 
-async function loadRelease(major) {
-  const state = document.querySelector(`#release-${major}-state`);
-  const details = document.querySelector(`#release-${major}-details`);
+async function loadRelease(major, arch = 'amd64') {
+  const id = arch === 'amd64' ? major : `${major}-${arch}`;
+  const state = document.querySelector(`#release-${id}-state`);
+  const details = document.querySelector(`#release-${id}-details`);
   try {
-    const response = await fetch(`/api/releases?major=${major}`, { headers: { Accept: 'application/json' } });
+    const response = await fetch(`/api/releases?major=${major}&arch=${arch}`, { headers: { Accept: 'application/json' } });
     if (!response.ok) throw new Error('Release service unavailable');
     const { release } = await response.json();
-    if (release) renderRelease(release, major, state, details);
+    if (release) renderRelease(release, major, arch, state, details);
   } catch {
-    const message = document.querySelector(`#release-${major}-message`) ?? addElement(details, 'p');
+    const message = document.querySelector(`#release-${id}-message`) ?? addElement(details, 'p');
     message.textContent = 'Release information is temporarily unavailable. Try again shortly.';
   }
 }
 
-await Promise.all(['15', '16'].map(loadRelease));
+await Promise.all(['15', '16'].flatMap(major => ['amd64', 'aarch64'].map(arch => loadRelease(major, arch))));

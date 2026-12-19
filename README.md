@@ -4,7 +4,10 @@
 files in this repository. The Worker in `src/worker.mjs` serves the
 release manifests from R2. The default `/api/releases` and `?major=15`
 read `releases.json`. The query `?major=16` reads `releases-16.json`.
-Run `node test-releases.mjs` from the project root to test routing.
+Both default to amd64. Add `&arch=aarch64` for
+`releases-15-aarch64.json` or `releases-16-aarch64.json`. Missing
+manifests return a null release. Run `node test-releases.mjs`
+and `python3.12 test-repository.py` from the project root to test routing.
 
 ## Screenshots
 
@@ -57,8 +60,11 @@ python3.12 repository.py prepare /path/to/dist/gnome51 /path/to/staged-release \
   --abi FreeBSD:15:amd64 --snapshot FULL_GIT_REVISION-CI_BUILD_NUMBER --signing-key /secure/path/repository.pem
 ```
 
-Prepare a separate output directory with `--abi FreeBSD:16:amd64` for
-the CURRENT build. The two manifests have independent promotion steps.
+Prepare a separate directory for each ABI. Use FreeBSD 15 and 16 with
+both amd64 and aarch64. All four snapshots must share a source revision,
+signing key and exact name/version/origin inventory matching the two
+plans in `packaging/freebsd/gnome51` in the sibling `../bsd-cubed` checkout.
+Set `BSD3_SOURCE` to use another build checkout for publication and tests.
 
 Rehearse package selection in a clean matching FreeBSD environment
 with the stock dependency repository enabled. Qualify the package set
@@ -71,12 +77,14 @@ manager. Use a dedicated profile so the upload cannot pick up unrelated
 AWS credentials.
 
 ```sh
-AWS_PROFILE=bsd3-r2 python3.12 repository.py publish /path/to/staged-release \
+AWS_PROFILE=bsd3-r2 python3.12 repository.py publish staged/15-amd64 staged/16-amd64 staged/15-aarch64 staged/16-aarch64 \
   --account CLOUDFLARE_ACCOUNT_ID
 ```
 
 The uploader writes immutable objects, verifies the public HTTPS catalog
-with a clean pkg client, and publishes the site manifest last. A retry can
+with a clean pkg client, for every target and then updates the four manifests. These writes
+are conditional and sequential. If a promotion fails, inspect all four
+live manifests and reconcile them before another release. A retry can
 reuse objects with matching digests. Old clients retain their pinned
 snapshot URLs, so retain any snapshot still in use. Use a new build
 number for changed bytes.

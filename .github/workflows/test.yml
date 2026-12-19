@@ -11,5 +11,13 @@ jobs:
         with:
           node-version-file: .node-version
       - run: node test-releases.mjs
+      - uses: actions/checkout@v4
+        with:
+          repository: denislemire/bsd-cubed
+          path: bsd-cubed
+          persist-credentials: false
+      - run: python3 test-repository.py
+        env:
+          BSD3_SOURCE: bsd-cubed
       - run: npm ci
       - run: npm run build

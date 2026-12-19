@@ -12,9 +12,16 @@ export default {
     }
 
     try {
-      const major = new URL(request.url).searchParams.get('major') ?? '15';
-      if (major !== '15' && major !== '16') return new Response(null, { status: 400, headers });
-      const manifest = await env.PACKAGES.get(major === '16' ? 'releases-16.json' : 'releases.json');
+      const params = new URL(request.url).searchParams;
+      const major = params.get('major') ?? '15';
+      const arch = params.get('arch') ?? 'amd64';
+      if (!['15', '16'].includes(major) || !['amd64', 'aarch64'].includes(arch) ||
+          params.getAll('arch').length > 1 || params.getAll('major').length > 1) {
+        return new Response(null, { status: 400, headers });
+      }
+      const key = arch === 'aarch64' ? `releases-${major}-aarch64.json` :
+        (major === '16' ? 'releases-16.json' : 'releases.json');
+      const manifest = await env.PACKAGES.get(key);
       const body = manifest ? manifest.body : '{"release":null}';
       return new Response(method === 'HEAD' ? null : body, {
         headers: { ...headers, 'Content-Type': 'application/json; charset=utf-8' },
