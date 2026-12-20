@@ -23,12 +23,16 @@
   </header>
   <div class="prose changes">
     <section id="keyring-login">
-      <p class="eyebrow"><time datetime="2026-12-20">20 December 2026</time> · FreeBSD 15.2-RELEASE and 16-CURRENT · amd64 and aarch64 · Pending</p>
+      <p class="eyebrow"><time datetime="2026-12-20">20 December 2026</time> · FreeBSD 15.2-RELEASE and 16-CURRENT · amd64 and aarch64 · Published</p>
       <h2>GNOME can reuse the keyring unlocked at login</h2>
       <p><a href="/packages/gnome-keyring/"><code>gnome-keyring-51.1_1</code></a> restores the FreeBSD credential exchange between the login daemon and the desktop. This fixes a cause of repeated password prompts after signing in through GDM.</p>
-      <p>Wait for the signed update, then log out fully and sign back in. Automatic unlock requires a login keyring with the same password as your account. The package leaves your keyring files unchanged.</p>
-      <p>A local login test passed on FreeBSD 16 amd64. It included a separate account-specific keyring migration. Other targets still need graphical login testing.</p>
+      <p>Only GNOME Keyring changed. <a href="/handbook/#upgrade">Select the signed snapshot for your ABI</a>, run <code>pkg update</code> and review <code>pkg upgrade -n gnome-keyring</code>. After <code>pkg upgrade gnome-keyring</code>, sign out fully and sign back in. Automatic unlock requires a login keyring with the same password as your account. The package leaves your keyring files unchanged.</p>
+      <p>A local login test passed on FreeBSD 16 amd64. It included a separate account-specific keyring migration. The builds for all four targets passed credential sender and package conflict checks. Other targets still need graphical login testing.</p>
       <p><a href="https://github.com/denislemire/bsd-cubed/commit/6f7bcd8a2c61d1b8459b53a80c24bec0bced74d3">Port change and build check</a></p>
+      <p>FreeBSD 15 amd64 · <a href="https://pkg.bsd3.sh/FreeBSD:15:amd64/gnome51/snapshots/7cac3c4a7116418ebf81f9d128a7913e5165349d-509/BSD3.conf">Configuration</a> · <a href="https://pkg.bsd3.sh/FreeBSD:15:amd64/gnome51/snapshots/7cac3c4a7116418ebf81f9d128a7913e5165349d-509/SHA256SUMS">Checksums</a></p>
+      <p>FreeBSD 15 aarch64 · <a href="https://pkg.bsd3.sh/FreeBSD:15:aarch64/gnome51/snapshots/7cac3c4a7116418ebf81f9d128a7913e5165349d-202612201315/BSD3.conf">Configuration</a> · <a href="https://pkg.bsd3.sh/FreeBSD:15:aarch64/gnome51/snapshots/7cac3c4a7116418ebf81f9d128a7913e5165349d-202612201315/SHA256SUMS">Checksums</a></p>
+      <p>FreeBSD 16 amd64 · <a href="https://pkg.bsd3.sh/FreeBSD:16:amd64/gnome51/snapshots/7cac3c4a7116418ebf81f9d128a7913e5165349d-510/BSD3.conf">Configuration</a> · <a href="https://pkg.bsd3.sh/FreeBSD:16:amd64/gnome51/snapshots/7cac3c4a7116418ebf81f9d128a7913e5165349d-510/SHA256SUMS">Checksums</a></p>
+      <p>FreeBSD 16 aarch64 · <a href="https://pkg.bsd3.sh/FreeBSD:16:aarch64/gnome51/snapshots/7cac3c4a7116418ebf81f9d128a7913e5165349d-202612201316/BSD3.conf">Configuration</a> · <a href="https://pkg.bsd3.sh/FreeBSD:16:aarch64/gnome51/snapshots/7cac3c4a7116418ebf81f9d128a7913e5165349d-202612201316/SHA256SUMS">Checksums</a></p>
     </section>
     <section id="gdm-graphics">
       <p class="eyebrow"><time datetime="2026-12-20">20 December 2026</time> · FreeBSD 15.2-RELEASE and 16-CURRENT · amd64 and aarch64 · Published</p>
