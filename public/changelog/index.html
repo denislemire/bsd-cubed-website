@@ -23,11 +23,15 @@
   </header>
   <div class="prose changes">
     <section id="suspend-airwave">
-      <p class="eyebrow"><time datetime="2026-12-20">20 December 2026</time> · FreeBSD 15 and 16 · amd64 and aarch64 · Pending</p>
+      <p class="eyebrow"><time datetime="2026-12-20">20 December 2026</time> · FreeBSD 15 and 16 · amd64 and aarch64 · Published</p>
       <h2>GNOME suspend and AirWave Wi-Fi permissions</h2>
       <p><a href="/packages/gnome-session/">gnome-session-51.0_2</a> restores Suspend in the power menu when ConsoleKit allows it. <a href="/packages/gnome-settings-daemon/">gnome-settings-daemon-51.1_2</a> sends idle suspend requests through ConsoleKit without prompting. Your existing power settings stay in effect.</p>
       <p><a href="/packages/freebsd-airwave/">freebsd-airwave-0.1.0.a4_3</a> lets the AirWave service ask Polkit to verify the original caller for its two Wi-Fi actions. The active session could read Wi-Fi status again. An unrelated account was denied.</p>
-      <p>Wait for signed packages. After upgrading, sign out fully and back in. The FreeBSD 16 amd64 laptop trial used a machine-specific wake helper. These packages do not install it. Check your hardware’s resume support before enabling automatic sleep. ARM hardware wake and network changes were not tested. <a href="https://github.com/denislemire/bsd-cubed/commit/5414596a0320b4399abf1d5fae6a2be94062333f">Source</a></p>
+      <p><a href="/handbook/#upgrade">Select the signed snapshot for your ABI</a>, refresh the catalogue and preview the upgrade. AirWave is optional. Check <code>pkg lock -l</code> and preserve local customizations before replacing a locked settings daemon. After upgrading, sign out fully and back in. The FreeBSD 16 amd64 laptop trial used a machine-specific wake helper. These packages do not install it. Check your hardware’s resume support before enabling automatic sleep. ARM hardware wake and network changes were not tested. <a href="https://github.com/denislemire/bsd-cubed/commit/5414596a0320b4399abf1d5fae6a2be94062333f">Source</a></p>
+      <p>FreeBSD 15 amd64 · <a href="https://pkg.bsd3.sh/FreeBSD:15:amd64/gnome51/snapshots/e42b0db9ec8b71806c0bacad86eca74708b857ee-529/BSD3.conf">Configuration</a> · <a href="https://pkg.bsd3.sh/FreeBSD:15:amd64/gnome51/snapshots/e42b0db9ec8b71806c0bacad86eca74708b857ee-529/SHA256SUMS">Checksums</a></p>
+      <p>FreeBSD 15 aarch64 · <a href="https://pkg.bsd3.sh/FreeBSD:15:aarch64/gnome51/snapshots/e42b0db9ec8b71806c0bacad86eca74708b857ee-202612201415/BSD3.conf">Configuration</a> · <a href="https://pkg.bsd3.sh/FreeBSD:15:aarch64/gnome51/snapshots/e42b0db9ec8b71806c0bacad86eca74708b857ee-202612201415/SHA256SUMS">Checksums</a></p>
+      <p>FreeBSD 16 amd64 · <a href="https://pkg.bsd3.sh/FreeBSD:16:amd64/gnome51/snapshots/e42b0db9ec8b71806c0bacad86eca74708b857ee-530/BSD3.conf">Configuration</a> · <a href="https://pkg.bsd3.sh/FreeBSD:16:amd64/gnome51/snapshots/e42b0db9ec8b71806c0bacad86eca74708b857ee-530/SHA256SUMS">Checksums</a></p>
+      <p>FreeBSD 16 aarch64 · <a href="https://pkg.bsd3.sh/FreeBSD:16:aarch64/gnome51/snapshots/e42b0db9ec8b71806c0bacad86eca74708b857ee-202612201416/BSD3.conf">Configuration</a> · <a href="https://pkg.bsd3.sh/FreeBSD:16:aarch64/gnome51/snapshots/e42b0db9ec8b71806c0bacad86eca74708b857ee-202612201416/SHA256SUMS">Checksums</a></p>
     </section>
     <section id="keyring-login">
       <p class="eyebrow"><time datetime="2026-12-20">20 December 2026</time> · FreeBSD 15.2-RELEASE and 16-CURRENT · amd64 and aarch64 · Published</p>
