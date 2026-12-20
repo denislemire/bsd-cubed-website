@@ -22,6 +22,13 @@
     <p class="lead">What changed in the desktop preview, optional packages and ports under development.</p>
   </header>
   <div class="prose changes">
+    <section id="gdm-graphics">
+      <p class="eyebrow"><time datetime="2026-12-20">20 December 2026</time> · FreeBSD 15.2-RELEASE and 16-CURRENT · amd64 and aarch64 · Pending</p>
+      <h2>GDM keeps the login screen from getting stuck during startup</h2>
+      <p><a href="/packages/gdm/"><code>gdm-51.2_1</code></a> recognizes FreeBSD DRM cards without waiting up to ten seconds for Linux device tags. If the driver is still loading, switching to a text console keeps the graphics retry scheduled.</p>
+      <p>A local trial on FreeBSD 16 amd64 reached the greeter within five seconds and completed a login. Cold boot and ARM hardware remain untested. Wait for signed packages before upgrading. Save your work and log out before restarting GDM.</p>
+      <p><a href="https://github.com/denislemire/bsd-cubed/commit/66ce73b4eabb0516e4224cb701c69c06cbe2392d">GDM port change and regression test</a></p>
+    </section>
     <section id="arm64">
       <p class="eyebrow"><time datetime="2026-12-19">19 December 2026</time> · FreeBSD 15.2-RELEASE and 16-CURRENT · aarch64 · Published</p>
       <h2>GNOME 51.2 for 64-bit ARM</h2>
