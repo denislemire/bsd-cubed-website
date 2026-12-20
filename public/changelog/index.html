@@ -23,11 +23,15 @@
   </header>
   <div class="prose changes">
     <section id="gdm-graphics">
-      <p class="eyebrow"><time datetime="2026-12-20">20 December 2026</time> · FreeBSD 15.2-RELEASE and 16-CURRENT · amd64 and aarch64 · Pending</p>
-      <h2>GDM keeps the login screen from getting stuck during startup</h2>
-      <p><a href="/packages/gdm/"><code>gdm-51.2_1</code></a> recognizes FreeBSD DRM cards without waiting up to ten seconds for Linux device tags. If the driver is still loading, switching to a text console keeps the graphics retry scheduled.</p>
-      <p>A local trial on FreeBSD 16 amd64 reached the greeter within five seconds and completed a login. Cold boot and ARM hardware remain untested. Wait for signed packages before upgrading. Save your work and log out before restarting GDM.</p>
-      <p><a href="https://github.com/denislemire/bsd-cubed/commit/66ce73b4eabb0516e4224cb701c69c06cbe2392d">GDM port change and regression test</a></p>
+      <p class="eyebrow"><time datetime="2026-12-20">20 December 2026</time> · FreeBSD 15.2-RELEASE and 16-CURRENT · amd64 and aarch64 · Published</p>
+      <h2>GDM can start the login screen after a console switch</h2>
+      <p><a href="/packages/gdm/"><code>gdm-51.2_1</code></a> recognizes FreeBSD DRM cards without waiting up to ten seconds for Linux device tags. If you switch to a text console while the driver loads, GDM now retries automatically. Previously the login screen could stay blank.</p>
+      <p>Only GDM changed. <a href="/handbook/#upgrade">Choose the new snapshot for your ABI</a>, preview the upgrade and reboot after installation. Save any local changes to the greeter launcher first.</p>
+      <p>A local trial of the patch on FreeBSD 16 amd64 reached the greeter within five seconds and completed a login. All four builds passed the graphics regression test and dependency checks. Cold boot and physical ARM login remain untested. <a href="https://github.com/denislemire/bsd-cubed/pull/47">Source and tests</a></p>
+      <p>FreeBSD 15 amd64 · <a href="https://pkg.bsd3.sh/FreeBSD:15:amd64/gnome51/snapshots/b0add92d46d60ddd48757cc0494dd7578708f5e9-493/BSD3.conf">Configuration</a> · <a href="https://pkg.bsd3.sh/FreeBSD:15:amd64/gnome51/snapshots/b0add92d46d60ddd48757cc0494dd7578708f5e9-493/SHA256SUMS">Checksums</a></p>
+      <p>FreeBSD 15 aarch64 · <a href="https://pkg.bsd3.sh/FreeBSD:15:aarch64/gnome51/snapshots/b0add92d46d60ddd48757cc0494dd7578708f5e9-2026122015/BSD3.conf">Configuration</a> · <a href="https://pkg.bsd3.sh/FreeBSD:15:aarch64/gnome51/snapshots/b0add92d46d60ddd48757cc0494dd7578708f5e9-2026122015/SHA256SUMS">Checksums</a></p>
+      <p>FreeBSD 16 amd64 · <a href="https://pkg.bsd3.sh/FreeBSD:16:amd64/gnome51/snapshots/b0add92d46d60ddd48757cc0494dd7578708f5e9-494/BSD3.conf">Configuration</a> · <a href="https://pkg.bsd3.sh/FreeBSD:16:amd64/gnome51/snapshots/b0add92d46d60ddd48757cc0494dd7578708f5e9-494/SHA256SUMS">Checksums</a></p>
+      <p>FreeBSD 16 aarch64 · <a href="https://pkg.bsd3.sh/FreeBSD:16:aarch64/gnome51/snapshots/b0add92d46d60ddd48757cc0494dd7578708f5e9-2026122016/BSD3.conf">Configuration</a> · <a href="https://pkg.bsd3.sh/FreeBSD:16:aarch64/gnome51/snapshots/b0add92d46d60ddd48757cc0494dd7578708f5e9-2026122016/SHA256SUMS">Checksums</a></p>
     </section>
     <section id="arm64">
       <p class="eyebrow"><time datetime="2026-12-19">19 December 2026</time> · FreeBSD 15.2-RELEASE and 16-CURRENT · aarch64 · Published</p>
