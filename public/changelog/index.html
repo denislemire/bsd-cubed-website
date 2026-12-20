@@ -23,10 +23,14 @@
   </header>
   <div class="prose changes">
     <section id="resume-menu">
-      <p class="eyebrow"><time datetime="2026-12-20">20 December 2026</time> · FreeBSD 15 and 16 · amd64 and aarch64 · Pending</p>
+      <p class="eyebrow"><time datetime="2026-12-20">20 December 2026</time> · FreeBSD 15 and 16 · amd64 and aarch64 · Published</p>
       <h2>Power menu after wake</h2>
       <p><a href="/packages/gnome-session/">gnome-session-51.0_3</a> rechecks ConsoleKit after wake and before power requests. This restores Restart, Suspend and Power Off when GNOME missed the session becoming active again. A timeout keeps actions unavailable until activity is confirmed.</p>
-      <p>Wait for signed packages. After upgrading, sign out fully and sign back in. Tests simulated missed notifications, timeouts and session removal. The FreeBSD 16 amd64 laptop reported all three actions available after login. A full sleep and wake cycle with this revision remains unverified. <a href="https://github.com/denislemire/bsd-cubed/commit/0fc42d394d715d4a7dd5ad9b24186fa23748502a">Source and tests</a></p>
+      <p><a href="/handbook/#upgrade">Select the signed snapshot for your ABI</a>, run <code>pkg update</code> and review <code>pkg upgrade -n gnome-session</code>. Install with <code>pkg upgrade gnome-session</code>. After upgrading, sign out fully and sign back in. Tests simulated missed notifications, timeouts and session removal. The FreeBSD 16 amd64 laptop reported all three actions available after login. A full sleep and wake cycle with this revision remains unverified. <a href="https://github.com/denislemire/bsd-cubed/commit/0fc42d394d715d4a7dd5ad9b24186fa23748502a">Source and tests</a></p>
+      <p>FreeBSD 15 amd64 · <a href="https://pkg.bsd3.sh/FreeBSD:15:amd64/gnome51/snapshots/34630bebcfcbe1ed67a4d7bcef4876ec2a822b3b-541/BSD3.conf">Configuration</a> · <a href="https://pkg.bsd3.sh/FreeBSD:15:amd64/gnome51/snapshots/34630bebcfcbe1ed67a4d7bcef4876ec2a822b3b-541/SHA256SUMS">Checksums</a></p>
+      <p>FreeBSD 15 aarch64 · <a href="https://pkg.bsd3.sh/FreeBSD:15:aarch64/gnome51/snapshots/34630bebcfcbe1ed67a4d7bcef4876ec2a822b3b-20261220143015/BSD3.conf">Configuration</a> · <a href="https://pkg.bsd3.sh/FreeBSD:15:aarch64/gnome51/snapshots/34630bebcfcbe1ed67a4d7bcef4876ec2a822b3b-20261220143015/SHA256SUMS">Checksums</a></p>
+      <p>FreeBSD 16 amd64 · <a href="https://pkg.bsd3.sh/FreeBSD:16:amd64/gnome51/snapshots/34630bebcfcbe1ed67a4d7bcef4876ec2a822b3b-542/BSD3.conf">Configuration</a> · <a href="https://pkg.bsd3.sh/FreeBSD:16:amd64/gnome51/snapshots/34630bebcfcbe1ed67a4d7bcef4876ec2a822b3b-542/SHA256SUMS">Checksums</a></p>
+      <p>FreeBSD 16 aarch64 · <a href="https://pkg.bsd3.sh/FreeBSD:16:aarch64/gnome51/snapshots/34630bebcfcbe1ed67a4d7bcef4876ec2a822b3b-20261220143016/BSD3.conf">Configuration</a> · <a href="https://pkg.bsd3.sh/FreeBSD:16:aarch64/gnome51/snapshots/34630bebcfcbe1ed67a4d7bcef4876ec2a822b3b-20261220143016/SHA256SUMS">Checksums</a></p>
     </section>
     <section id="suspend-airwave">
       <p class="eyebrow"><time datetime="2026-12-20">20 December 2026</time> · FreeBSD 15 and 16 · amd64 and aarch64 · Published</p>
