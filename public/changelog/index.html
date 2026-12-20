@@ -22,6 +22,12 @@
     <p class="lead">What changed in the desktop preview, optional packages and ports under development.</p>
   </header>
   <div class="prose changes">
+    <section id="resume-menu">
+      <p class="eyebrow"><time datetime="2026-12-20">20 December 2026</time> · FreeBSD 15 and 16 · amd64 and aarch64 · Pending</p>
+      <h2>Power menu after wake</h2>
+      <p><a href="/packages/gnome-session/">gnome-session-51.0_3</a> rechecks ConsoleKit after wake and before power requests. This restores Restart, Suspend and Power Off when GNOME missed the session becoming active again. A timeout keeps actions unavailable until activity is confirmed.</p>
+      <p>Wait for signed packages. After upgrading, sign out fully and sign back in. Tests simulated missed notifications, timeouts and session removal. The FreeBSD 16 amd64 laptop reported all three actions available after login. A full sleep and wake cycle with this revision remains unverified. <a href="https://github.com/denislemire/bsd-cubed/commit/0fc42d394d715d4a7dd5ad9b24186fa23748502a">Source and tests</a></p>
+    </section>
     <section id="suspend-airwave">
       <p class="eyebrow"><time datetime="2026-12-20">20 December 2026</time> · FreeBSD 15 and 16 · amd64 and aarch64 · Published</p>
       <h2>GNOME suspend and AirWave Wi-Fi permissions</h2>
