@@ -117,6 +117,13 @@ sysrc airwaved_enable=YES airwaved_interface=wlan0</code></pre>
         <p>Click the tile for manual control. With <strong>Auto-connect away from home</strong> on, the extension checks Airwave every ten seconds. A new completed association requests disconnect at home and connect elsewhere. Missing Wi-Fi information triggers no action. A manual choice lasts until the next association. Turn the switch off to stop automation, then set the desired tunnel state manually.</p>
         <p>A recent handshake means a peer exchanged keys in the last three minutes. It does not verify routing. Wi-Fi names can be imitated. This convenience feature provides no kill switch.</p>
       </section>
+      <section id="image-formats"><h2>Preview photos and vector images</h2>
+        <p>In Files, select an image and press <kbd>Space</kbd> for a quick preview. Open it in Image Viewer to browse or zoom. Both support still HEIF and HEIC photos, AVIF, JPEG XL, SVG and compressed SVG. HEIF files with multiple images show the primary image.</p>
+        <p>For an existing desktop, select the <a href="/releases/">signed snapshot for your ABI</a> and review the upgrade as root.</p>
+        <pre><code>pkg update
+pkg upgrade -n glycin loupe</code></pre>
+        <p>Check that both packages come from BSD3. Run <code>pkg upgrade glycin loupe</code> and reopen Image Viewer. Sign out and back in if the Files preview still uses the previous library.</p>
+      </section>
       <section id="wallpaper"><h2>Set a wallpaper in Files</h2>
         <p>Desktop <code>51.2</code> requires the patched <a href="/packages/xdg-desktop-portal/">xdg-desktop-portal</a> frontend and the GNOME backend on both FreeBSD versions. The frontend resolves the file descriptor that Files passes to the wallpaper dialog.</p>
         <p>For an existing desktop, select the <a href="/releases/">new snapshot for your ABI</a> first. Review <code>pkg install -n bsd3-gnome51-desktop xdg-desktop-portal</code> and check that the frontend is at least <code>1.22.2</code>. Run the command without <code>-n</code> if the changes look right.</p>
