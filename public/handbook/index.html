@@ -108,7 +108,7 @@ sysrc airwaved_enable=YES airwaved_interface=wlan0</code></pre>
       </section>
       <section id="bluewave"><h2>Bluetooth with Bluewave</h2>
         <p><a href="/packages/freebsd-bluewave/">Bluewave</a> adds a Bluetooth menu to GNOME 51. It uses your existing FreeBSD Bluetooth controller. Check that <code>hccontrol read_node_list</code> shows an adapter before starting.</p>
-        <p>The package is pending publication. Once available, use the <a href="/releases/">signed repository for your ABI</a> and run as root.</p>
+        <p>Use the <a href="/releases/">signed repository for your ABI</a> and run as root.</p>
         <pre><code>pkg install freebsd-bluewave</code></pre>
         <p>If you installed a development copy, move its extension directory <code>~/.local/share/gnome-shell/extensions/bluewave@denislemire.github.io</code>, session service <code>~/.local/share/dbus-1/services/org.freebsd.Bluewave1.service</code> and launcher <code>~/.local/share/applications/org.freebsd.Bluewave.desktop</code> aside first. Sign out and back in, then enable Bluewave in Extensions.</p>
         <p>Open Bluewave and choose <strong>Refresh Paired Devices</strong> to import addresses from the last saved <code>hcsecd</code> link keys. Saved names come from <code>/etc/bluetooth/hosts</code> and can include unpaired devices. <strong>Pair New Device</strong> runs <code>bluetooth-config scan</code>. Both actions open Console and require sudo. Refresh the paired list after changes.</p>
