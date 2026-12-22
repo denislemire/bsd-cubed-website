@@ -22,6 +22,13 @@
     <p class="lead">What changed in the desktop preview, optional packages and ports under development.</p>
   </header>
   <div class="prose changes">
+    <section id="bluewave">
+      <p class="eyebrow"><time datetime="2026-12-22">22 December 2026</time> · FreeBSD 15 and 16 · amd64 and aarch64 · Pending</p>
+      <h2>Bluetooth in Quick Settings</h2>
+      <p><a href="/packages/freebsd-bluewave/">freebsd-bluewave-0.1.0</a> shows connected, paired and saved devices in GNOME 51. Select a compatible headset to check its battery. The GTK app opens FreeBSD’s pairing tool in Console.</p>
+      <p>Install this optional package separately, sign out and back in, then enable Bluewave in Extensions. A Q20i headset reported its battery level on FreeBSD 16 amd64. Battery checks use Classic Bluetooth. BLE devices and radio power controls are unsupported.</p>
+      <p><a href="/handbook/#bluewave">Setup and migration</a> · <a href="https://github.com/denislemire/freebsd-bluewave/commit/fb0b407d232caed4d2588a2e1c6a254b23cbd1aa">Bluewave source</a> · <a href="https://github.com/denislemire/bsd-cubed/commit/311032b96f7d88d6cf53034e230da9fa0e76085e">Port recipe</a></p>
+    </section>
     <section id="image-formats">
       <p class="eyebrow"><time datetime="2026-12-20">20 December 2026</time> · FreeBSD 15 and 16 · amd64 and aarch64 · Published</p>
       <h2>More image formats in GNOME</h2>

@@ -20,7 +20,7 @@
 <div class="wrap document">
   <header class="page-heading"><p class="eyebrow">BSD³ handbook</p><h1>Try GNOME 51 on FreeBSD.</h1><p class="lead">Check the tested configuration, prepare a boot environment, and use the signed repository for your release.</p></header>
   <div class="doc-layout">
-    <nav class="toc" aria-label="On this page"><a href="#compatibility">Compatibility</a><a href="#integration">What BSD³ adds</a><a href="#prepare">Prepare FreeBSD</a><a href="#install">Install packages</a><a href="#services">Enable services</a><a href="#first-login">First login</a><a href="#airwave">Wi-Fi</a><a href="#wireguard">WireGuard</a><a href="#wallpaper">Wallpaper</a><a href="#gmarkdown">GMarkdown</a><a href="#omnibook">OmniBook</a><a href="#upgrade">Upgrade and rollback</a><a href="#troubleshooting">Troubleshooting</a></nav>
+    <nav class="toc" aria-label="On this page"><a href="#compatibility">Compatibility</a><a href="#integration">What BSD³ adds</a><a href="#prepare">Prepare FreeBSD</a><a href="#install">Install packages</a><a href="#services">Enable services</a><a href="#first-login">First login</a><a href="#airwave">Wi-Fi</a><a href="#bluewave">Bluetooth</a><a href="#wireguard">WireGuard</a><a href="#wallpaper">Wallpaper</a><a href="#gmarkdown">GMarkdown</a><a href="#omnibook">OmniBook</a><a href="#upgrade">Upgrade and rollback</a><a href="#troubleshooting">Troubleshooting</a></nav>
     <article class="prose">
       <section id="compatibility"><h2>Compatibility</h2>
         <dl class="specs">
@@ -105,6 +105,15 @@ sysrc airwaved_enable=YES airwaved_interface=wlan0</code></pre>
         <pre><code>gnome-extensions enable airwave@denislemire.github.io</code></pre>
         <img loading="lazy" src="/assets/airwave.png" width="420" height="490" alt="Wi-Fi panel showing sample networks and their signal strength">
         <p>Select a network or choose <strong>All networks…</strong> for the GTK app. Join WPA2 Personal or explicitly confirm an open network. Hidden, enterprise, WEP, OWE and WPA3-only networks are unsupported. Remembered profiles live in <code>/var/db/airwave-service/networks.json</code>. Protect this file as a secret. Reconnection after failure is best effort. See the <a href="https://github.com/denislemire/freebsd-airwave/tree/3df70f49e3090563183624b4bf352ec045cb4449">native setup and migration notes</a>.</p>
+      </section>
+      <section id="bluewave"><h2>Bluetooth with Bluewave</h2>
+        <p><a href="/packages/freebsd-bluewave/">Bluewave</a> adds a Bluetooth menu to GNOME 51. It uses your existing FreeBSD Bluetooth controller. Check that <code>hccontrol read_node_list</code> shows an adapter before starting.</p>
+        <p>The package is pending publication. Once available, use the <a href="/releases/">signed repository for your ABI</a> and run as root.</p>
+        <pre><code>pkg install freebsd-bluewave</code></pre>
+        <p>If you installed a development copy, move its extension directory <code>~/.local/share/gnome-shell/extensions/bluewave@denislemire.github.io</code>, session service <code>~/.local/share/dbus-1/services/org.freebsd.Bluewave1.service</code> and launcher <code>~/.local/share/applications/org.freebsd.Bluewave.desktop</code> aside first. Sign out and back in, then enable Bluewave in Extensions.</p>
+        <p>Open Bluewave and choose <strong>Refresh Paired Devices</strong> to import addresses from the last saved <code>hcsecd</code> link keys. Saved names come from <code>/etc/bluetooth/hosts</code> and can include unpaired devices. <strong>Pair New Device</strong> runs <code>bluetooth-config scan</code>. Both actions open Console and require sudo. Refresh the paired list after changes.</p>
+        <img loading="lazy" src="/assets/bluewave.png" width="460" height="700" alt="GNOME 51 Quick Settings showing a connected Q20i headset at 60% battery">
+        <p>Select an encrypted Classic Bluetooth connection to request a headset battery reading. The check briefly opens a hands-free connection, so wait until calls end. Some headsets report ten steps. Readings expire after 30 minutes. The tile opens the menu and leaves the radio powered as configured.</p>
       </section>
       <section id="wireguard"><h2>WireGuard in Quick Settings</h2>
         <p>Use one system-wide <code>wg0</code> profile. As root, configure and verify <code>/usr/local/etc/wireguard/wg0.conf</code> with wg-quick. Keep it root-owned, mode 0600, in a root-owned directory writable only by root. Review every hook. Only one service should manage the tunnel.</p>
