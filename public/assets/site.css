@@ -55,7 +55,8 @@ h2 { font-size: clamp(1.75rem, 4vw, 2.85rem); font-weight: 720; }
 .shot figcaption { margin-top: .9rem; color: var(--muted); font-size: .87rem; }
 .steps, .split > *, .hero > * { min-width: 0; }
 .steps ol { padding-left: 1.2rem; }
-.controls { margin: 1.7rem auto; max-width: 945px; }
+.controls { margin: 1.7rem auto; }
+@media (min-width: 781px) { .split.controls { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; } }
 .controls h3 { font-size: 1.45rem; margin-bottom: 0; }
 .prose { overflow-wrap: anywhere; }
 .verification dl div, .specs div, .release-specs div { display: flex; justify-content: space-between; gap: .85rem; padding-block: .38rem; }
