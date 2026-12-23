@@ -31,6 +31,9 @@
         </dl>
         <p>The package ABI identifies the platform family. Use the tighter base compatibility notes on the <a href="/releases/">release page</a> when choosing a snapshot.</p>
       </section>
+      <section id="turnstile"><h2>Turnstile login trial</h2>
+        <p>This optional package is pending. In a disposable boot environment, enable turnstiled and enroll only the GDM password session with the optional PAM module. Leave console and SSH access unchanged. The shared Dinit instance starts an empty test target. See the <a href="https://github.com/denislemire/bsd-cubed/blob/ports/turnstile/docs/turnstile.md">test procedure</a>.</p>
+      </section>
       <section id="integration"><h2>What BSD³ adds to FreeBSD</h2>
         <p>FreeBSD keeps its kernel, rc startup, OpenPAM, devfs and network configuration. BSD³ adds a session bridge and a set of updated ports. The <a href="/packages/">package table</a> compares versions against the FreeBSD ports tree. Select a row for its source and changes. Only the Desktop set ships in the signed preview.</p>
         <ul>

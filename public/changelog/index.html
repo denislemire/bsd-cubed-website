@@ -22,6 +22,12 @@
     <p class="lead">What changed in the desktop preview, optional packages and ports under development.</p>
   </header>
   <div class="prose changes">
+    <section id="turnstile">
+      <p class="eyebrow"><time datetime="2026-12-23">23 December 2026</time> · FreeBSD 15 and 16 · amd64 and aarch64 · Pending</p>
+      <h2>Test a shared Dinit instance across logins</h2>
+      <p>The optional <a href="/packages/turnstile/">turnstile-0.1.11</a> starts a per-user manager on the first enrolled login and stops it after the last logout. GNOME keeps its existing services. The <a href="https://github.com/chimera-linux/turnstile/commit/75f2b1c4c9e88a674edaa6f95b483a6656b960ba">upstream source</a> has FreeBSD OpenPAM adaptations.</p>
+      <p>Two overlapping logins passed in an offline FreeBSD 16 amd64 root. Desktop testing and four release builds remain pending. No upgrade is required. See the <a href="/handbook/#turnstile">trial notes</a>.</p>
+    </section>
     <section id="bluewave">
       <p class="eyebrow"><time datetime="2026-12-22">22 December 2026</time> · FreeBSD 15 and 16 · amd64 and aarch64 · Published</p>
       <h2>Bluetooth in Quick Settings</h2>
