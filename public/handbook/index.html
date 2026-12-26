@@ -25,7 +25,7 @@
       <section id="compatibility"><h2>Compatibility</h2>
         <dl class="specs">
           <div><dt>Signed desktop preview</dt><dd>FreeBSD 15.2-RELEASE and 16-CURRENT, amd64 and aarch64</dd></div>
-          <div><dt>Desktop</dt><dd>GNOME Shell and Mutter 51.2, GDM 51.2_1</dd></div>
+          <div><dt>Desktop</dt><dd>GNOME Shell 51.2_1, Mutter 51.2, GDM 51.2_2</dd></div>
           <div><dt>Architecture</dt><dd>Use the snapshot matching the full ABI reported by <code>pkg config ABI</code></dd></div>
           <div><dt>Still open</dt><dd>Suspend and resume with a locked session, cameras and remote GDM login</dd></div>
         </dl>
@@ -44,7 +44,7 @@
         <p>The optional <code>bsd3-gdm-fingerprint</code> package requires a supported fprintd reader. Use a separate boot environment, enroll with <code>fprintd-enroll</code> and check with <code>fprintd-verify</code>. Keep password login and a recovery console available. Fingerprints cannot unlock a password-protected keyring. Review any customized PAM hooks and greeter overlays before upgrading. <a href="https://github.com/denislemire/bsd-cubed/blob/main/docs/fingerprint.md">Trial and rollback</a>.</p>
       </section>
       <section id="turnstile"><h2>Turnstile login trial</h2>
-        <p>This optional package is pending. In a disposable boot environment, enable turnstiled and enroll only the GDM password session with the optional PAM module. Leave console and SSH access unchanged. The first enrolled login starts a shared Dinit manager for that UID. The last disconnect stops it. Its boot target is empty. It grants no device access and leaves each login’s bus intact. See the <a href="https://github.com/denislemire/bsd-cubed/blob/main/docs/turnstile.md">test procedure</a>.</p>
+        <p>In a disposable boot environment, enable turnstiled and enroll only the GDM password session with the optional PAM module. Leave console and SSH access unchanged. The first enrolled login starts a shared Dinit manager for that UID. The last disconnect stops it. Its boot target is empty. It grants no device access and leaves each login’s bus intact. See the <a href="https://github.com/denislemire/bsd-cubed/blob/main/docs/turnstile.md">test procedure</a>.</p>
       </section>
       <section id="integration"><h2>What BSD³ adds to FreeBSD</h2>
         <p>FreeBSD keeps its kernel, rc startup, OpenPAM, devfs and network configuration. BSD³ adds a session bridge and a set of updated ports. The <a href="/packages/">package table</a> compares versions against the FreeBSD ports tree. Select a row for its source and changes. Only the Desktop set ships in the signed preview.</p>
@@ -165,6 +165,7 @@ pkg upgrade -n glycin loupe</code></pre>
       <section id="upgrade"><h2>Upgrade and rollback</h2>
         <p>Choose the <a href="/releases/">current configuration</a> for your ABI. Check <code>pkg lock -l</code> before upgrading. Leave customized packages locked. Refresh with <code>pkg update -fr BSD3</code> and preview with <code>pkg upgrade -nr BSD3</code>. Restore any locks temporarily removed for the upgrade and reboot after updating GDM.</p>
         <p>After the <a href="/changelog/#keyring-login">GNOME Keyring 51.1_1 update</a>, sign out fully and sign back in. Automatic unlock requires a login keyring whose password matches your account password. This update leaves existing keyring files in place.</p>
+        <p>For the <a href="/changelog/#desktop-dec26">26 December update</a>, review <code>pkg upgrade -n bsd-cubed gnome-shell gdm</code> in a separate boot environment. Keep password recovery available. Check any private native worker, PAM hooks and greeter overlays before replacing local binaries. The default stays on ConsoleKit. Turnstile and fingerprint login require separate installation.</p>
         <p>For the <a href="/changelog/#gdm-graphics">GDM 51.2_1 update</a>, preview <code>pkg upgrade -n gdm</code> after selecting the new snapshot. If you customized <code>/usr/local/share/gdm/bsd3-services/gnome-shell</code>, back it up and reapply your changes to the new launcher. Restarting GDM ends active graphical sessions.</p>
         <p>Keep the current repository snapshot and working boot environment. Test an upgrade in a new clone with the target snapshot’s configuration. Review the package plan first, especially the desktop, graphics and browser dependencies.</p>
         <p>To roll back, select your original boot environment in the loader menu or use <code>bectl activate</code> with its name and reboot. Back up important data separately. A boot environment can share home and other datasets with the trial.</p>
