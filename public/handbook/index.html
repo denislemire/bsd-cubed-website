@@ -31,6 +31,9 @@
         </dl>
         <p>The package ABI identifies the platform family. Use the tighter base compatibility notes on the <a href="/releases/">release page</a> when choosing a snapshot.</p>
       </section>
+      <section id="fingerprint"><h2>Fingerprint login</h2>
+        <p>The optional <code>bsd3-gdm-fingerprint</code> package requires a supported fprintd reader. Use a separate boot environment, enroll with <code>fprintd-enroll</code> and check with <code>fprintd-verify</code>. Keep password login and a recovery console available. Fingerprints cannot unlock a password-protected keyring. Review any customized PAM hooks and greeter overlays before upgrading. <a href="https://github.com/denislemire/bsd-cubed/blob/release/desktop-dec26/docs/fingerprint.md">Trial and rollback</a>.</p>
+      </section>
       <section id="turnstile"><h2>Turnstile login trial</h2>
         <p>This optional package is pending. In a disposable boot environment, enable turnstiled and enroll only the GDM password session with the optional PAM module. Leave console and SSH access unchanged. The shared Dinit instance starts an empty test target. See the <a href="https://github.com/denislemire/bsd-cubed/blob/ports/turnstile/docs/turnstile.md">test procedure</a>.</p>
       </section>
